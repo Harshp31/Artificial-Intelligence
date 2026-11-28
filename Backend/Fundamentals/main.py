@@ -29,5 +29,12 @@ def contact():
     return {
         "Phone no.": "7248xxxxx"
     }
+    
+#Fifth API Endpoint
+@app.get("/users")
+def user():
+    return {
+        "username": "harsh"
+    }
 
     
