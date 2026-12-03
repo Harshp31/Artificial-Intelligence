@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Header, status, HTTPException
+from fastapi import FastAPI, Header, status, HTTPException, Query
 from pydantic import BaseModel, EmailStr
 
 app = FastAPI(title="User Management API")
@@ -40,3 +40,36 @@ def create_user(user: UserCreate):
     }
     
 #Retrieve a specific user 
+@app.get("/users/{user_id}")
+def get_user(user_id: int):
+    if user_id not in users:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="User not found."
+        )
+    
+    return users[user_id]
+
+#Retrieve all users using pagination
+@app.get("/users")
+def get_all_users(
+    limit: int = Query(default=10, ge=1, le=100, description="Number of users to return"),
+    offset: int = Query(default=0, ge=0, description="Number of users to skip")):
+    
+    all_users = list(users.values())
+    
+    return {
+        "total": len(all_users),
+        "limit": limit,
+        "offset": offset,
+        "data": all_users[offset:offset + limit]
+    }
+    
+
+
+#Check client Information
+@app.get("/client-info")
+def get_client_info(user_agent:str | None = Header(default=None)):
+    return {
+        "user_agent": user_agent
+    }
