@@ -71,4 +71,12 @@ def delete_student(student_id: int):
     return {
         "message": "Student deleted successfully",
         "student_id": student_id
-    }        
+    } 
+    
+@app.get("/")
+def root():
+    return {
+        "message": "Welcome to the Student Management API"
+    }
+    
+        
