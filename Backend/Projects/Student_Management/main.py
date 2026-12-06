@@ -77,6 +77,4 @@ def delete_student(student_id: int):
 def root():
     return {
         "message": "Welcome to the Student Management API"
-    }
-    
-        
+    }   
