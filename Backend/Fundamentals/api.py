@@ -103,3 +103,41 @@ def profile(user_id: int):
         "user_id": user_id,
         "message": "Welcome to your profile"
     }    
+    
+    
+    
+#STATELESS IMPLEMENTATION
+
+valid_tokens = {
+    "token_harsh_123":101,
+    "token_rahul_456":102
+}
+
+@app.get("/profile")
+def get_profile(authorization: str | None = Header(default=None)):
+    if authorization is None:
+        raise HTTPException(
+            status_code=401,
+            detail="Authorization token missing"
+        )
+        
+    if not authorization.startswith("Bearer "):
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid authorization format"
+        )
+    
+    token = authorization.replace("Bearer ", "", 1)
+    
+    user_id = valid_tokens.get(token)
+    
+    if user_id is None:
+        raise HTTPException(
+            status_code = 401,
+            detail="Invalid token"
+        )
+        
+    return {
+        "user_id": user_id,
+        "message": "Profile retrieved sucessfully"
+    }
